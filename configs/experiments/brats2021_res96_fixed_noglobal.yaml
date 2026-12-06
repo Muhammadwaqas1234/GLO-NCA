@@ -1,6 +1,8 @@
 # Ablation "without global context": the same three-level cascade as GLO-NCA (24^3 -> 48^3 -> 96^3,
-# kernels 7/7/3) with every context mechanism removed -- no SE block, no spatial gate and no
+# kernels 7/7/3) with every explicit context block removed -- no SE block, no spatial gate and no
 # global-context block. Only the context mechanisms differ from brats2021_res96_glonca.yaml.
+# Coarse-to-fine context and spatial batch-normalization statistics remain: not strictly local.
+# Author confirms that submission 9785335 used this three-level no-block configuration.
 base: brats2021_res96_fixed.yaml
 
 experiment:

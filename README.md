@@ -8,9 +8,10 @@ package (configs, resumable training, evaluation, figures, CI) and its GCP tooli
 GLO-NCA combines four sources of context beyond a cell's neighbourhood: channel recalibration (SE,
 pooled over the whole volume), a local 7×7×7 spatial gate in every cell, two coarse cascade levels
 (24³ and 48³, a whole-brain view before the 96³ level) and an attention-pooled global-context block
-(`brats2021_res96_glonca.yaml`, 52,248 parameters; GLO-NCA v2). The BraTS 2023 results below were
-obtained with GLO-NCA v1, the two-level model with SE and spatial gating (30,138 parameters), whose
-weights are published as release v1.1.0.
+(`brats2021_res96_glonca.yaml`, 52,248 parameters; GLO-NCA v2). The author confirms that the BraTS 2023 results below were obtained with the
+three-level configurations listed below; earlier uploaded configs and architecture labels were outdated.
+Release v1.1.0 remains a separate historical artifact; its checkpoint architecture has not been
+re-verified against these submissions.
 
 ## Contributions of this work
 
@@ -41,12 +42,32 @@ GLO-NCA is trained once (seed 42) with a fixed patient split and a frozen evalua
 models are compared through their published results on the BraTS 2023 adult glioma validation set, not
 retrained. Data: BraTS 2021 adult glioma for training; BraTS 2023 adult glioma validation for the evaluation.
 
-## Official BraTS 2023 validation (Synapse leaderboard)
+## Three-level experiment configurations and result status
 
-GLO-NCA v1 (two levels, 30,138 parameters, release v1.1.0) was submitted to the **BraTS 2023 Adult
-Glioma continuous evaluation** on Synapse (219 validation cases, labels withheld, scored by the
-organisers; submission 9783550) with ensemble ×4 + flips, thresholds 0.65/0.65/0.60, clean-up
-400/25/400 voxels and full resolution (`predict.py`).
+The current v2 experiments all use three levels (24^3 -> 48^3 -> 96^3), kernels
+7/7/3, and 20 updates per level. They share the corrected training recipe.
+
+| Variant | Configuration | Inputs | Explicit context blocks | Matching three-level results |
+|---|---|---|---|---|
+| Full GLO-NCA v2 | [`brats2021_res96_glonca.yaml`](configs/experiments/brats2021_res96_glonca.yaml) | T1, T1ce, T2, FLAIR | SE, spatial gate, global-context block | Author-confirmed; submission 9783550 |
+| GLO-NCA v2 without explicit context blocks | [`brats2021_res96_fixed_noglobal.yaml`](configs/experiments/brats2021_res96_fixed_noglobal.yaml) | T1, T1ce, T2, FLAIR | All three disabled | Author-confirmed; submission 9785335 |
+| T1ce-only GLO-NCA v2 | [`brats2021_res96_fixed_single.yaml`](configs/experiments/brats2021_res96_fixed_single.yaml) | T1ce; other input slots zeroed | SE, spatial gate, global-context block | Author-confirmed; submission 9785340 |
+
+The no-block variant retains both coarse levels and spatial batch-normalization
+statistics. It is **not a strictly local NCA**. The T1ce-only variant retains the
+full four-slot state layout and the full architecture.
+
+The architecture-to-submission mapping was corrected following the author's confirmation
+on 7 December 2026. Numerical measurements are unchanged. Original resolved run configs,
+checkpoint hashes and organizer reports should accompany the results for independent verification.
+See [`docs/results/README.md`](docs/results/README.md).
+
+## BraTS 2023 validation (three-level configurations)
+
+The author identifies submission 9783550 as full GLO-NCA with three levels,
+SE, spatial gating and the attention-pooled global-context block. Evaluation used the
+BraTS 2023 Adult Glioma validation set on Synapse (219 cases), ensemble x4 plus flips,
+thresholds 0.65/0.65/0.60, component clean-up 400/25/400 voxels, and original-resolution scoring.
 
 | Metric | WT | TC | ET | Mean |
 |---|---|---|---|---|
@@ -56,33 +77,36 @@ organisers; submission 9783550) with ensemble ×4 + flips, thresholds 0.65/0.65/
 | Sensitivity | 0.921 | 0.869 | 0.840 | |
 | Specificity | 0.999 | 0.999 | 0.999 | |
 
-**With and without context.** The same validation set, scored by the organisers: GLO-NCA with its
-context mechanisms (submission 9783550) against a purely local NCA without SE, spatial gate,
-coarse levels or global-context block (submission 9785335). Both use their own validation-tuned
-thresholds, ensemble ×4 + flips, full resolution and no ET relabelling.
+**With and without explicit context blocks.** The author confirms that both submissions
+use the same three-level cascade: the full model (9783550) and the variant without SE,
+spatial gating or the global-context block (9785335). The latter retains coarse-to-fine
+processing and spatial batch normalization, so it is not strictly local. Both use their
+own validation-tuned thresholds, ensemble x4 plus flips, full resolution and no ET relabelling.
 
-| Lesion-wise Dice (BraTS 2023 ranking metric) | With context | Local-only | Improvement |
+| Lesion-wise Dice (BraTS 2023 ranking metric) | With context | No explicit context blocks | Improvement |
 |---|---|---|---|
 | WT | **0.879** | 0.647 | +0.232 |
 | TC | **0.831** | 0.750 | +0.081 |
 | ET | **0.775** | 0.723 | +0.052 |
 | **Mean** | **0.828** | 0.707 | **+0.121** |
 
-| Lesion-wise HD95 (mm, lower is better) | With context | Local-only | Reduction |
+| Lesion-wise HD95 (mm, lower is better) | With context | No explicit context blocks | Reduction |
 |---|---|---|---|
 | WT | **17.51** | 110.79 | 6.3× |
 | TC | **20.31** | 49.64 | 2.4× |
 | ET | **30.54** | 53.85 | 1.8× |
 | **Mean** | **22.79** | 71.43 | **3.1×** |
 
-| Boundary errors and false lesions | With context | Local-only |
+| Boundary errors and false lesions | With context | No explicit context blocks |
 |---|---|---|
 | WT HD95, mean | **6.37 mm** | 20.62 mm |
 | Cases with WT HD95 > 20 mm | **15** | 65 |
 | False whole-tumour lesions, total | **7** | 209 |
 | False ET lesions, total | **13** | 72 |
 
-Global context is decisive on the official BraTS 2023 metrics. Paired over the 199 patients, it raises
+The comparison removes SE, the spatial gate and the global-context block together,
+so it does not isolate the attention-pooled block alone. Paired over the 199 patients,
+the full model raises
 the mean lesion-wise Dice by 0.126 (95% CI 0.102–0.150, p = 8.8 × 10⁻²¹) and lowers the mean
 lesion-wise HD95 by 49.8 mm (95% CI 40.0–59.9 mm, p = 4.0 × 10⁻²¹), improving 162 of 199 patients.
 It nearly eliminates spurious detections: 7 false whole-tumour lesions across all 219 cases,
@@ -92,10 +116,10 @@ GLO-NCA detects the tumour reliably: the lesion-wise Dice for the whole tumour i
 204 of 219 cases, and fewer than one false-positive whole-tumour lesion occurs per 30 cases. Per-case
 scores of GLO-NCA with predicted volumes: `docs/results/brats2023_validation_per_case.csv`.
 
-**With and without multimodal fusion.** The same validation set, scored by the organisers: GLO-NCA
+**With and without multimodal fusion (three levels).** The same validation set, scored by the organisers: GLO-NCA
 with all four sequences (submission 9783550) against a variant that receives contrast-enhanced T1
-only (submission 9785340; the T1, T2 and FLAIR input slots kept empty), with the same inference
-protocol.
+only (submission 9785340; the T1, T2 and FLAIR input slots kept empty). The author confirms
+that both retain three levels and all explicit context blocks, with the same inference protocol.
 
 | Lesion-wise Dice | Four sequences | T1ce only | Improvement |
 |---|---|---|---|
@@ -124,7 +148,7 @@ T1ce alone to 15 with all four sequences.
 | | |
 |---|---|
 | Cascade | GLO-NCA v2: 3 NCA levels, 24³ → 48³ → 96³ (`model.levels: 3`); GLO-NCA v1: 2 levels, 48³ → 96³ |
-| NCA cell | 24 channels, hidden 128, 20 + 20 steps, update probability 0.4 (config `fire_rate`/`skip_prob` 0.6 is the skip probability), dropout 0.1, kernels 7 / 3 |
+| NCA cell | 24 channels, hidden 128, v2: 20 + 20 + 20 steps (v1: 20 + 20), update probability 0.4 (config `fire_rate`/`skip_prob` 0.6 is the skip probability), dropout 0.1, v2 kernels 7 / 7 / 3 (v1: 7 / 3) |
 | Context blocks | squeeze-and-excitation (global over channels) + local 7×7×7 spatial gate in every cell + attention-pooled global-context block (`model.use_global`, on in GLO-NCA), added to the hidden layer after normalisation |
 | Fusion | T1, T1ce, T2 and FLAIR stacked as input channels; coarse features fused into the fine level |
 | Data | foreground crop, cubic resize, nonzero z-norm, random 48³ training crops (ET-centred in the corrected recipe), augmentation |
@@ -159,7 +183,7 @@ reproduce.sh              reproduce the GLO-NCA v1 test scores from the released
 legacy/kaggle/            the original Kaggle scripts (v4-v7); they run against tag kaggle-v7-reference
 tests/                    unit checks, pipeline test, v7 equivalence test, synthetic data generator
 docker/, cloud/           training image; GCP scripts and systemd units
-docs/results/             per-case BraTS 2023 validation scores of GLO-NCA v1
+docs/results/             BraTS 2023 scores and author-confirmed three-level submission mapping
 .github/workflows/        CI: unit and pipeline tests on every push, v7 equivalence weekly
 ```
 
@@ -358,13 +382,14 @@ python tests/test_equivalence.py /tmp/syn                       # identical to t
 
 | Part | State |
 |---|---|
-| GLO-NCA v1 (two levels; BraTS 2023 validation) | released as v1.1.0 |
+| Historical GLO-NCA v1 (two levels) | release v1.1.0; not independently linked to the corrected submission mapping |
 | External code review and independent audit | completed; covered by the test suite (`tests/`) |
 | GLO-NCA v2 (three levels, global-context block) | implemented and tested (`brats2021_res96_glonca.yaml`) |
 | Lesion-wise Dice and HD95 (BraTS 2023 form) | done (`evaluate.py --lesion-wise`) |
 | Post-processing chosen on validation, 8-flip test-time augmentation | done (`evaluate.py --postprocess-search`, `predict.py --postprocess`) |
 | Overlap of the BraTS 2023 validation cases with the training data | checked with the official ID mapping: none of the 219 cases is in the BraTS 2021 training data |
-| BraTS 2023 comparisons without context and without multimodal fusion | done (submissions 9785335 and 9785340) |
+| Three-level BraTS 2023 comparisons without explicit context blocks and without multimodal fusion | author-confirmed submissions 9785335 and 9785340 |
+| Three-level full / no-block / T1ce-only experiment results | mapped by author confirmation; original run artifacts still needed for independent verification |
 | Analyses (knock-out, attention, false positives, decomposition, steps, modalities, receptive field, GPU cost) | implemented (`glo-analyze`) |
 
 
