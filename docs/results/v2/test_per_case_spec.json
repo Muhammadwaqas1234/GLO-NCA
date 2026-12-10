@@ -1,0 +1,28 @@
+{
+  "metric_version": 2,
+  "full_resolution": true,
+  "empty_region": "brats (empty prediction of an absent region scores 1)",
+  "nested_regions": true,
+  "hd95": "surface, medpy convention, mm from scan spacing",
+  "hd95_one_empty": "undefined: excluded from the conditional mean, counted as missed or false_positive",
+  "hd95_penalised": "all cases; 0 if both masks are empty, 374 mm if one is (BraTS rule)",
+  "lesion_wise": false,
+  "tuned": true,
+  "thresholds": {
+    "WT": 0.7,
+    "TC": 0.7,
+    "ET": 0.7
+  },
+  "min_component_voxels": {
+    "WT": 400,
+    "TC": 200,
+    "ET": 200
+  },
+  "ensemble_n": 4,
+  "tta": true,
+  "case_seed": 0,
+  "tta_flips": 4,
+  "postprocess": null,
+  "rows": "single pass and ensemble at threshold 0.5, then tuned post-processing, all with this spec",
+  "validation_selection": "working grid, threshold 0.5, nested masks, surface HD95 (medpy)"
+}

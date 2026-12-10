@@ -24,6 +24,6 @@ the agent derives intermediate cascade resolutions by factor-two pooling. They
 are not a list whose length must equal the number of cascade levels.
 
 GitHub repository description needs an owner/admin update (the connected token
-has push but no admin/maintain permission). Suggested description: GLO-NCA:
-three-level NCA for multimodal glioma segmentation (~52k parameters); historical
-releases documented separately, v2 results pending.
+has push but no admin/maintain permission). The desired description is saved in .github/repository-description.txt. Pushing that
+file does not change GitHub repository settings. The verified local full-model v2 run
+is documented in docs/results/v2/README.md; official external results remain pending.

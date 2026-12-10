@@ -9,7 +9,7 @@ GLO-NCA combines four sources of context beyond a cell's neighbourhood: channel 
 pooled over the whole volume), a local 7×7×7 spatial gate in every cell, two coarse cascade levels
 (24³ and 48³, a whole-brain view before the 96³ level) and an attention-pooled global-context block
 (`brats2021_res96_glonca.yaml`, 52,248 parameters; GLO-NCA v2).
-The released checkpoints and numerical results are historical one-/two-level experiments,
+The v1.1.0/v1.2.0 checkpoints and associated numerical results are historical one-/two-level experiments,
 not three-level v2 measurements. Earlier author-confirmed three-level labels were contradicted
 by the released training configs and are withdrawn. See `docs/results/README.md`.
 
@@ -39,19 +39,20 @@ are contributions of this work:
    `glo-analyze decompose`.
 
 The historical experiments use a single training seed. The current three-level configs specify
-seed 42 and a fixed split; their performance remains pending matching run artifacts. Larger
+seed 42 and a fixed split; the full-model internal result is documented below; matched ablation results remain pending. Larger
 models are compared through their published results on the BraTS 2023 adult glioma validation set, not
 retrained. Data: BraTS 2021 adult glioma for training; BraTS 2023 adult glioma validation for the evaluation.
 
 ## Current three-level study (v2)
 
 Use these explicit three-level configs for new experiments: 24^3 -> 48^3 -> 96^3,
-kernels 7/7/3, and steps [20, 20, 20]. No matching trained v2 checkpoints or measured
-v2 scores have been established in the published releases.
+kernels 7/7/3, and steps [20, 20, 20]. A completed local full-model run has been checked for artifact consistency: internal test
+mean Dice 0.8604 over 189 cases. See [v2 evidence](docs/results/v2/README.md).
+Official BraTS 2023 v2 scores and trained three-level ablations remain pending.
 
 | Variant | Config under `configs/experiments/` | Parameters | Results |
 |---|---|---|---|
-| Full GLO-NCA v2 | `brats2021_res96_glonca.yaml` | 52,248 | Pending matching artifacts |
+| Full GLO-NCA v2 | `brats2021_res96_glonca.yaml` | 52,248 | Internal test Dice 0.8604; official external score pending |
 | No explicit context blocks | `brats2021_res96_fixed_noglobal.yaml` | 45,984 | Pending matching artifacts |
 | T1ce-only v2 | `brats2021_res96_fixed_single.yaml` | 52,248 | Pending matching artifacts |
 
@@ -383,12 +384,12 @@ python tests/test_equivalence.py /tmp/syn                       # identical to t
 |---|---|
 | Historical GLO-NCA v1 (two levels) | release v1.1.0; submission 9783550 per release documentation |
 | Engineering review safeguards | exercised by unit and pipeline checks; not independent clinical validation |
-| GLO-NCA v2 (three levels, global-context block) | implemented; synthetic/unit checks are distinct from measured BraTS performance |
+| GLO-NCA v2 (three levels, global-context block) | completed full-model run: internal test Dice 0.8604 (189 cases); official external score pending |
 | Lesion-wise Dice and HD95 (BraTS 2023 form) | done (`evaluate.py --lesion-wise`) |
 | Post-processing chosen on validation, 8-flip test-time augmentation | done (`evaluate.py --postprocess-search`, `predict.py --postprocess`) |
 | Overlap of the BraTS 2023 validation cases with the training data | checked with the official ID mapping: none of the 219 cases is in the BraTS 2021 training data |
 | Historical BraTS 2023 ablations | release v1.2.0: single-level 9785335 and two-level 9785340 |
-| Three-level full / no-block / T1ce-only results | Pending matching training checkpoints and evaluation reports |
+| Three-level results | Full-model internal evidence available; official external and matched ablation results pending |
 | Analyses (knock-out, attention, false positives, decomposition, steps, modalities, receptive field, GPU cost) | implemented (`glo-analyze`) |
 
 

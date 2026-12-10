@@ -1,0 +1,73 @@
+experiment:
+  name: GLO-NCA-BRATS2021-RES96
+  seed: 42
+  split_seed: 42
+data:
+  base: /kaggle/input
+  n_patients: null
+  modalities:
+  - t1
+  - t1ce
+  - t2
+  - flair
+  foreground_crop: true
+  nonzero_norm: true
+  augmentation: true
+  augment: true
+  cache: disk
+  crop_et_prob: 0.5
+  brain_mask: true
+  legacy_patchify: false
+  split_by_patient: true
+model:
+  channel_n: 24
+  hidden: 128
+  use_spatial: true
+  steps:
+  - 20
+  - 20
+  - 20
+  fire_rate: 0.6
+  dropout: 0.1
+  input_size:
+  - - 48
+    - 48
+    - 48
+  - - 96
+    - 96
+    - 96
+  prioritize_region: 2
+  update_prob: 0.4
+  use_global: true
+  levels: 3
+training:
+  epochs: 150
+  batch_size: 1
+  workers: 4
+  device: cuda:0
+  lr_start: 0.0016
+  lr_min: 1.0e-05
+  grad_clip: 1.0
+  ema: true
+  ema_decay: 0.999
+  val_every: 5
+  early_stop_patience: 0
+  early_stop_min_delta: 0.01
+  validate_ema: true
+  log_live_and_ema: true
+loss:
+  tversky_beta: 0.75
+  focal_gamma: 1.33
+  all_regions: true
+  bce_logits: true
+evaluation:
+  ensemble_n: 4
+  tta: true
+  val_workers: 4
+  case_seed: 0
+  tune_thresholds: true
+  full_resolution: true
+  brats_empty: true
+  nested_regions: true
+  surface_hd95: true
+  hd95_convention: medpy

@@ -1,0 +1,1 @@
+GLO-NCA: three-level NCA for multimodal glioma segmentation (~52k parameters); historical releases documented separately.

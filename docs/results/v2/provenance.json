@@ -1,0 +1,22 @@
+{
+  "run": "BRATS2021-RES96-GLONCA-20261206-094425",
+  "verification_date": "2026-12-10",
+  "checkpoint_verified": {
+    "loader": "torch.load(weights_only=True, map_location=cpu)",
+    "levels": 3,
+    "parameters": 52248
+  },
+  "training_code_commit": "17a641c907b99666013d4197e27cc92d4af2a467",
+  "hashes": {
+    "best.pth": "2e54e9ba9c5ed9ddcccf825393366faf36618517a1719d22fbd527df2cd3c640",
+    "config.yaml": "2b05330b5f7feb971e28a276dd923102282047f545ac8e4614f6262f904c4133",
+    "split.json": "e412d72fa952e407abdf1399bca32227fc34f2131985e93fd5ee42bfe9a1c643",
+    "results.json": "5e9231abd8c67a4d96f215648b2373207785165efeb876457af56f11d957e3f5",
+    "test_per_case.csv": "f5403bca77815f31cb34f0a992c81cb9f76bd7a8a4fd899d276f8ed3afe6787e",
+    "evaluation_lesionwise.json": "7c4e2719a2848f73062a7b86550ccb1a000226e6ee07dc143229d3ec0fde8d26"
+  },
+  "test_cases": 189,
+  "test_per_case_means_match_results": true,
+  "official_brats2023_score": "pending; prepared ZIP contains 219 entries; not an organizer evaluation",
+  "scope": "Local artifact consistency checks; original MRI data and inference were not re-evaluated."
+}

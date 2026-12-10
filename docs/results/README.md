@@ -5,19 +5,25 @@
 The earlier author-confirmed assignment of submissions 9783550, 9785335 and
 9785340 to three levels is withdrawn: it conflicts with the released configs,
 checkpoint structure and release documentation. Numerical scores are unchanged.
-No published score below is evidence for the current three-level architecture.
+Historical submission scores are not evidence for the current three-level architecture.
+A separate completed v2 run was located and verified locally; see the evidence below.
 
 ## Current three-level study
 
 | Config under configs/experiments/ | Levels / steps | Parameters | Measured results |
 |---|---|---|---|
-| brats2021_res96_glonca.yaml | 3 / [20,20,20] | 52,248 | Pending matching run artifacts |
+| brats2021_res96_glonca.yaml | 3 / [20,20,20] | 52,248 | Internal test mean Dice 0.8604 (189 cases); official external score pending |
 | brats2021_res96_fixed_noglobal.yaml | 3 / [20,20,20] | 45,984 | Pending matching run artifacts |
 | brats2021_res96_fixed_single.yaml | 3 / [20,20,20] | 52,248 | Pending matching run artifacts |
 
 The no-block variant retains coarse processing and spatial batch normalization;
 it is not strictly local. Full and T1ce-only models include the global block.
 The shared fixed recipe also has three levels, with the global block disabled.
+
+The full-model [v2 artifact report](v2/README.md) includes recorded metrics, resolved config,
+checkpoint hashes and verification scope. The checkpoint contains three cells and 52,248
+parameters. Its 189-case CSV agrees with the stored tuned test metrics. Original images
+were not re-evaluated during this audit. Three-level ablations remain untrained/pending.
 
 ## Historical published evidence
 
