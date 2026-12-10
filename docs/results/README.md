@@ -12,7 +12,7 @@ A separate completed v2 run was located and verified locally; see the evidence b
 
 | Config under configs/experiments/ | Levels / steps | Parameters | Measured results |
 |---|---|---|---|
-| brats2021_res96_glonca.yaml | 3 / [20,20,20] | 52,248 | Internal test mean Dice 0.8604 (189 cases); official external score pending |
+| brats2021_res96_glonca.yaml | 3 / [20,20,20] | 52,248 | Internal test mean Dice 0.8604 (189 cases); BraTS 2023 lesion-wise Dice 0.8241 (9785636; author-confirmed v2) |
 | brats2021_res96_fixed_noglobal.yaml | 3 / [20,20,20] | 45,984 | Pending matching run artifacts |
 | brats2021_res96_fixed_single.yaml | 3 / [20,20,20] | 52,248 | Pending matching run artifacts |
 

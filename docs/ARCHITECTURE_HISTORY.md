@@ -26,4 +26,4 @@ are not a list whose length must equal the number of cascade levels.
 GitHub repository description needs an owner/admin update (the connected token
 has push but no admin/maintain permission). The desired description is saved in .github/repository-description.txt. Pushing that
 file does not change GitHub repository settings. The verified local full-model v2 run
-is documented in docs/results/v2/README.md; official external results remain pending.
+is documented in docs/results/v2/README.md; submission 9785636 has supplied external score files (author-confirmed v2).

@@ -17,6 +17,13 @@
   },
   "test_cases": 189,
   "test_per_case_means_match_results": true,
-  "official_brats2023_score": "pending; prepared ZIP contains 219 entries; not an organizer evaluation",
+  "official_brats2023_score": {
+    "submission_id": "9785636",
+    "cases": 219,
+    "mean_lesion_wise_dice": 0.8240615811352712,
+    "mean_lesion_wise_hd95_mm": 21.64691187385358,
+    "model_mapping": "Author confirmed on 2026-12-10; not independently checkpoint-linked by logs.",
+    "evidence": "synapse_9785636/summary.json"
+  },
   "scope": "Local artifact consistency checks; original MRI data and inference were not re-evaluated."
 }

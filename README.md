@@ -48,11 +48,12 @@ retrained. Data: BraTS 2021 adult glioma for training; BraTS 2023 adult glioma v
 Use these explicit three-level configs for new experiments: 24^3 -> 48^3 -> 96^3,
 kernels 7/7/3, and steps [20, 20, 20]. A completed local full-model run has been checked for artifact consistency: internal test
 mean Dice 0.8604 over 189 cases. See [v2 evidence](docs/results/v2/README.md).
-Official BraTS 2023 v2 scores and trained three-level ablations remain pending.
+BraTS 2023 submission 9785636 (author-confirmed v2) has mean lesion-wise Dice
+0.8241 and HD95 21.65 mm over 219 cases. Trained three-level ablations remain pending.
 
 | Variant | Config under `configs/experiments/` | Parameters | Results |
 |---|---|---|---|
-| Full GLO-NCA v2 | `brats2021_res96_glonca.yaml` | 52,248 | Internal test Dice 0.8604; official external score pending |
+| Full GLO-NCA v2 | `brats2021_res96_glonca.yaml` | 52,248 | Internal test Dice 0.8604; BraTS 2023 lesion-wise Dice 0.8241 (9785636; author-confirmed v2) |
 | No explicit context blocks | `brats2021_res96_fixed_noglobal.yaml` | 45,984 | Pending matching artifacts |
 | T1ce-only v2 | `brats2021_res96_fixed_single.yaml` | 52,248 | Pending matching artifacts |
 
@@ -384,12 +385,12 @@ python tests/test_equivalence.py /tmp/syn                       # identical to t
 |---|---|
 | Historical GLO-NCA v1 (two levels) | release v1.1.0; submission 9783550 per release documentation |
 | Engineering review safeguards | exercised by unit and pipeline checks; not independent clinical validation |
-| GLO-NCA v2 (three levels, global-context block) | completed full-model run: internal test Dice 0.8604 (189 cases); official external score pending |
+| GLO-NCA v2 (three levels, global-context block) | completed full-model run: internal test Dice 0.8604 (189 cases); BraTS 2023 lesion-wise Dice 0.8241 (9785636; author-confirmed v2) |
 | Lesion-wise Dice and HD95 (BraTS 2023 form) | done (`evaluate.py --lesion-wise`) |
 | Post-processing chosen on validation, 8-flip test-time augmentation | done (`evaluate.py --postprocess-search`, `predict.py --postprocess`) |
 | Overlap of the BraTS 2023 validation cases with the training data | checked with the official ID mapping: none of the 219 cases is in the BraTS 2021 training data |
 | Historical BraTS 2023 ablations | release v1.2.0: single-level 9785335 and two-level 9785340 |
-| Three-level results | Full-model internal evidence available; official external and matched ablation results pending |
+| Three-level results | Full-model internal and supplied external evidence available; matched ablation results pending |
 | Analyses (knock-out, attention, false positives, decomposition, steps, modalities, receptive field, GPU cost) | implemented (`glo-analyze`) |
 
 

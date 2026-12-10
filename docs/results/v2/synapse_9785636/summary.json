@@ -1,0 +1,41 @@
+{
+  "submission_id": "9785636",
+  "model": "GLO-NCA v2 (3 levels, 52,248 parameters)",
+  "model_mapping": "Author confirmed on 2026-12-10; supplied logs do not independently identify the checkpoint.",
+  "cases": 219,
+  "summary_rows_excluded": [
+    "mean",
+    "std",
+    "25quantile",
+    "median",
+    "75quantile"
+  ],
+  "metrics": {
+    "all_scores.csv": {
+      "LesionWise_Dice_ET": 0.7901615028536783,
+      "LesionWise_Dice_TC": 0.8030408973641848,
+      "LesionWise_Dice_WT": 0.8789823431879503,
+      "mean_Dice": 0.8240615811352712,
+      "LesionWise_Hausdorff95_ET": 26.318723314758603,
+      "LesionWise_Hausdorff95_TC": 22.836216740559298,
+      "LesionWise_Hausdorff95_WT": 15.78579556624284,
+      "mean_Hausdorff95": 21.64691187385358
+    },
+    "all_legacy_scores.csv": {
+      "Dice_ET": 0.7943403297110397,
+      "Dice_TC": 0.8196065624442012,
+      "Dice_WT": 0.9023872634834939,
+      "mean_Dice": 0.8387780518795782,
+      "Hausdorff95_ET": 21.09582027138561,
+      "Hausdorff95_TC": 13.355345417121129,
+      "Hausdorff95_WT": 6.782029527527453,
+      "mean_Hausdorff95": 13.74439840534473
+    }
+  },
+  "source_sha256": {
+    "all_scores.csv": "b81c6ddd345282997d38c266d09385726ef863a7644d76d2a007f7a4fa93693f",
+    "all_legacy_scores.csv": "1599eeb8238849a3efe6a0f9052ba59ac79ec53d14f9145fda1d484069005331",
+    "9785636_logs.zip": "f6dfd2e938470e18eaa80b9337b4550206e644957f5f70f8ab8b5aac6302071f"
+  },
+  "scoring_log_completed_successfully": true
+}
