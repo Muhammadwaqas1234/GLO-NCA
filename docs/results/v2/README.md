@@ -46,6 +46,5 @@ filename does not mean that the predictions came from an older model.
 These external results are distinct from the 189-case internal test above.
 The root `evaluation_lesionwise.json` concerns the internal dataset.
 
-Three-level no-block and T1ce-only results remain pending trained checkpoints.
 Historical submissions 9783550, 9785335 and 9785340 retain their original
 one-/two-level architecture labels and scores.

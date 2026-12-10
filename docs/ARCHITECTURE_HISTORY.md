@@ -2,7 +2,7 @@
 
 Current study: three levels, 24^3 -> 48^3 -> 96^3, kernels 7/7/3,
 steps [20,20,20]. Start with configs/experiments/brats2021_res96_glonca.yaml;
-the fixed_noglobal and fixed_single configs define matched three-level variants.
+the fixed recipe is its shared three-level base.
 
 Historical material is deliberately preserved:
 - Release v1.1.0: two-level full model (30,138 parameters).

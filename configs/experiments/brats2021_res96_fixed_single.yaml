@@ -1,3 +1,4 @@
+# Not part of the reported study (no three-level ablation was trained); kept because the option tests use it.
 # Fusion ablation: GLO-NCA v2 (three-level cascade 24^3 -> 48^3 -> 96^3, SE, spatial gate and
 # global-context block) with one input modality (T1ce) instead of four. Only the input differs from
 # brats2021_res96_glonca.yaml.

@@ -13,17 +13,11 @@ A separate completed v2 run was located and verified locally; see the evidence b
 | Config under configs/experiments/ | Levels / steps | Parameters | Measured results |
 |---|---|---|---|
 | brats2021_res96_glonca.yaml | 3 / [20,20,20] | 52,248 | Internal test mean Dice 0.8604 (189 cases); BraTS 2023 lesion-wise Dice 0.8241 (9785636; author-confirmed v2) |
-| brats2021_res96_fixed_noglobal.yaml | 3 / [20,20,20] | 45,984 | Pending matching run artifacts |
-| brats2021_res96_fixed_single.yaml | 3 / [20,20,20] | 52,248 | Pending matching run artifacts |
-
-The no-block variant retains coarse processing and spatial batch normalization;
-it is not strictly local. Full and T1ce-only models include the global block.
-The shared fixed recipe also has three levels, with the global block disabled.
 
 The full-model [v2 artifact report](v2/README.md) includes recorded metrics, resolved config,
 checkpoint hashes and verification scope. The checkpoint contains three cells and 52,248
 parameters. Its 189-case CSV agrees with the stored tuned test metrics. Original images
-were not re-evaluated during this audit. Three-level ablations remain untrained/pending.
+were not re-evaluated during this audit.
 
 ## Historical published evidence
 

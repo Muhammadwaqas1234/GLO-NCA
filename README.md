@@ -39,7 +39,7 @@ are contributions of this work:
    `glo-analyze decompose`.
 
 The historical experiments use a single training seed. The current three-level configs specify
-seed 42 and a fixed split; the full-model internal result is documented below; matched ablation results remain pending. Larger
+seed 42 and a fixed split; the full-model internal result is documented below; the study has no three-level ablations. Larger
 models are compared through their published results on the BraTS 2023 adult glioma validation set, not
 retrained. Data: BraTS 2021 adult glioma for training; BraTS 2023 adult glioma validation for the evaluation.
 
@@ -49,17 +49,10 @@ Use these explicit three-level configs for new experiments: 24^3 -> 48^3 -> 96^3
 kernels 7/7/3, and steps [20, 20, 20]. A completed local full-model run has been checked for artifact consistency: internal test
 mean Dice 0.8604 over 189 cases. See [v2 evidence](docs/results/v2/README.md).
 BraTS 2023 submission 9785636 (author-confirmed v2) has mean lesion-wise Dice
-0.8241 and HD95 21.65 mm over 219 cases. Trained three-level ablations remain pending.
+0.8241 and HD95 21.65 mm over 219 cases.
 
-| Variant | Config under `configs/experiments/` | Parameters | Results |
-|---|---|---|---|
-| Full GLO-NCA v2 | `brats2021_res96_glonca.yaml` | 52,248 | Internal test Dice 0.8604; BraTS 2023 lesion-wise Dice 0.8241 (9785636; author-confirmed v2) |
-| No explicit context blocks | `brats2021_res96_fixed_noglobal.yaml` | 45,984 | Pending matching artifacts |
-| T1ce-only v2 | `brats2021_res96_fixed_single.yaml` | 52,248 | Pending matching artifacts |
-
-The no-block variant retains the coarse cascade and spatial batch normalization; it is
-not strictly local. T1ce-only retains four input slots (three zeroed) and all context blocks.
-`brats2021_res96_fixed.yaml` is the shared three-level recipe without the global block.
+`brats2021_res96_glonca.yaml` is the v2 config (52,248 parameters; internal test Dice 0.8604, BraTS 2023
+lesion-wise Dice 0.8241, submission 9785636). `brats2021_res96_fixed.yaml` is its shared three-level recipe.
 The base YAMLs and `res96`, `res96_aug`, `res96_long` are explicitly historical two-level
 compatibility recipes, not the current study entry points. One-/two-level support remains
 necessary to load released runs and verify backward compatibility.
@@ -104,7 +97,7 @@ and original-resolution scoring of 219 BraTS 2023 validation cases.
 **Historical context comparison.** Submission 9785335 is the released single-level,
 10,272-parameter no-block model, compared with the two-level full model (9783550).
 Both use their own validation-tuned thresholds, ensemble x4 plus flips, full resolution,
-and no ET relabelling. This is not a matched three-level ablation or proof of strict locality.
+and no ET relabelling. This is not a matched ablation or proof of strict locality.
 
 | Lesion-wise Dice (BraTS 2023 ranking metric) | With context | No explicit context blocks | Improvement |
 |---|---|---|---|
@@ -412,7 +405,7 @@ python tests/test_equivalence.py /tmp/syn                       # identical to t
 | Post-processing chosen on validation, 8-flip test-time augmentation | done (`evaluate.py --postprocess-search`, `predict.py --postprocess`) |
 | Overlap of the BraTS 2023 validation cases with the training data | checked with the official ID mapping: none of the 219 cases is in the BraTS 2021 training data |
 | Historical BraTS 2023 ablations | release v1.2.0: single-level 9785335 and two-level 9785340 |
-| Three-level results | Full-model internal and supplied external evidence available; matched ablation results pending |
+| Three-level results | Full-model internal and external evidence available; no three-level ablations are part of the study |
 | Analyses (knock-out, attention, false positives, decomposition, steps, modalities, receptive field, GPU cost) | implemented (`glo-analyze`) |
 
 

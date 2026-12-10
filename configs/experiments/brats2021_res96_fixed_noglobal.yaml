@@ -2,7 +2,8 @@
 # kernels 7/7/3) with every explicit context block removed -- no SE block, no spatial gate and no
 # global-context block. Only the context mechanisms differ from brats2021_res96_glonca.yaml.
 # Coarse-to-fine context and spatial batch-normalization statistics remain: not strictly local.
-# New three-level ablation: historical submission 9785335 used a different single-level config.
+# Not part of the reported study (no three-level ablation was trained); kept because the option tests use it.
+# Historical submission 9785335 used a different single-level config.
 base: brats2021_res96_fixed.yaml
 
 experiment:
