@@ -23,7 +23,7 @@ were not re-evaluated during this audit.
 
 | Release / submission | Architecture | Parameters | Mean lesion-wise Dice | Mean lesion-wise HD95 (mm) |
 |---|---|---|---|---|
-| v1.1.0 / 9783550 | Two levels; SE and spatial gate; no added global block | 30,138 | 0.828 | 22.79 |
+| v1.1.0 / 9783550 | Two levels; SE and spatial gate; no added global block | 30,138 | 0.828 | 22.78 |
 | v1.2.0 local-only / 9785335 | One level; no explicit context blocks | 10,272 | 0.707 | 71.43 |
 | v1.2.0 T1ce-only / 9785340 | Two levels; SE and spatial gate; no added global block | 30,138 | 0.764 | 33.45 |
 

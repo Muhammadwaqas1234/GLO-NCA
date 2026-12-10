@@ -69,7 +69,7 @@ architectures (v1: two levels, 30,138 parameters, release v1.1.0, submission 978
 
 | Lesion-wise HD95 (mm, lower is better) | WT | TC | ET | Mean |
 |---|---|---|---|---|
-| GLO-NCA v1 | 17.51 | **20.31** | 30.54 | 22.79 |
+| GLO-NCA v1 | 17.51 | **20.31** | 30.54 | 22.78 |
 | GLO-NCA v2 | **15.79** | 22.84 | **26.32** | **21.65** |
 
 The third level improves the enhancing tumour (+0.015 Dice, -4.2 mm HD95) and the whole-tumour HD95,
@@ -89,7 +89,7 @@ and original-resolution scoring of 219 BraTS 2023 validation cases.
 |---|---|---|---|---|
 | Lesion-wise Dice | 0.879 | 0.831 | 0.775 | 0.828 |
 | HD95 (mm) | 6.37 | 9.41 | 22.98 | 12.92 |
-| Lesion-wise HD95 (mm) | 17.51 | 20.31 | 30.54 | 22.79 |
+| Lesion-wise HD95 (mm) | 17.51 | 20.31 | 30.54 | 22.78 |
 | Sensitivity | 0.921 | 0.869 | 0.840 | |
 | Specificity | 0.999 | 0.999 | 0.999 | |
 
@@ -110,7 +110,7 @@ and no ET relabelling. This is not a matched ablation or proof of strict localit
 | WT | **17.51** | 110.79 | 6.3× |
 | TC | **20.31** | 49.64 | 2.4× |
 | ET | **30.54** | 53.85 | 1.8× |
-| **Mean** | **22.79** | 71.43 | **3.1×** |
+| **Mean** | **22.78** | 71.43 | **3.1×** |
 
 | Boundary errors and false lesions | With context | No explicit context blocks |
 |---|---|---|
@@ -148,7 +148,7 @@ two levels with SE and spatial gating, without the attention-pooled global block
 | WT | **17.51** | 35.02 | 2.0× |
 | TC | **20.31** | 32.49 | 1.6× |
 | ET | **30.54** | 32.84 | 1.1× |
-| **Mean** | **22.79** | 33.45 | **1.5×** |
+| **Mean** | **22.78** | 33.45 | **1.5×** |
 
 The historical four-sequence model improves the reported whole-tumour metrics. Paired over the 199 patients, it
 raises the mean lesion-wise Dice by 0.065 (95% CI 0.047–0.084, p = 1.4 × 10⁻¹⁹), improving 173 of 199
