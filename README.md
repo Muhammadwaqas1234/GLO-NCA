@@ -158,6 +158,8 @@ mainly on T2 and FLAIR, while the enhancing tumour, defined by contrast enhancem
 segmented equally well by both models. Cases with a whole-tumour HD95 above 20 mm fall from 33 with
 T1ce alone to 15 with all four sequences.
 
+**Training-recipe difference.** GLO-NCA v1 was trained with the original recipe (patch positions drawn with probability 0.7 from patches that contain ET; loss on regions present in the patch; BCE on probabilities; best epoch chosen by validation of the live weights while the EMA weights were saved; internal scores from independently decoded region masks). The local-only and T1ce-only models were trained with the later corrected recipe (ET-centred crops with probability 0.5, brain-mask normalisation, loss on every region, BCE on logits, EMA-based selection, nested decoding). The BraTS 2023 comparisons with v1 therefore differ in the training and inference recipe as well as in the architecture or input.
+
 ## Model
 
 | | |
