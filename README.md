@@ -64,6 +64,28 @@ The base YAMLs and `res96`, `res96_aug`, `res96_long` are explicitly historical 
 compatibility recipes, not the current study entry points. One-/two-level support remains
 necessary to load released runs and verify backward compatibility.
 
+## GLO-NCA v1 and v2 on BraTS 2023 validation
+
+Both models were scored by the organisers on the same 219 validation cases. They are different
+architectures (v1: two levels, 30,138 parameters, release v1.1.0, submission 9783550; v2: three levels,
+52,248 parameters, submission 9785636), so the comparison is between model versions, not a matched ablation.
+
+| Lesion-wise Dice (ranking metric) | WT | TC | ET | Mean |
+|---|---|---|---|---|
+| GLO-NCA v1 (two levels) | 0.879 | **0.831** | 0.775 | **0.828** |
+| GLO-NCA v2 (three levels) | 0.879 | 0.803 | **0.790** | 0.824 |
+
+| Lesion-wise HD95 (mm, lower is better) | WT | TC | ET | Mean |
+|---|---|---|---|---|
+| GLO-NCA v1 | 17.51 | **20.31** | 30.54 | 22.79 |
+| GLO-NCA v2 | **15.79** | 22.84 | **26.32** | **21.65** |
+
+The third level improves the enhancing tumour (+0.015 Dice, -4.2 mm HD95) and the whole-tumour HD95,
+but the tumour core is lower (-0.028 Dice), so the mean lesion-wise Dice is 0.004 below v1. On the
+internal BraTS 2021 test set (189 cases) v2 reaches mean Dice 0.860, against 0.878 for v1. In 11 of the 219 cases the lesion-wise whole-tumour Dice is more than 0.3 below the legacy
+whole-tumour Dice, each with one missed whole-tumour lesion; this is consistent with the validation-tuned
+whole-tumour component filter (ratio 0.2) removing a small second lesion, but it was not isolated in an ablation.
+
 ## Historical BraTS 2023 validation (not v2 results)
 
 Submission 9783550 is linked in release v1.1.0 to the two-level, 30,138-parameter
