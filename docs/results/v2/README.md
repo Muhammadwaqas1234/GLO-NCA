@@ -22,8 +22,9 @@ internal test Dice values, not organizer-scored external lesion-wise results.
 Files here preserve the original resolved config, aggregate training/evaluation
 results and completion status. `provenance.json` records hashes, checkpoint
 inspection and verification scope. Checkpoints, original split and internal per-case
-files are not included in this Git commit. The full-model weights still need
-a separately versioned public release if they are to be downloaded by reviewers.
+files are not included in this Git commit. The weights, resolved config, split and results are
+published as release [v2.0.0](https://github.com/Muhammadwaqas1234/GLO-NCA/releases/tag/v2.0.0),
+with SHA-256 hashes in its `SHA256SUMS`.
 
 ## BraTS 2023 external evaluation: submission 9785636
 

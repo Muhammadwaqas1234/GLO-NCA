@@ -1,1 +1,1 @@
-GLO-NCA: three-level NCA for multimodal glioma segmentation (~52k parameters); historical releases documented separately.
+GLO-NCA: lightweight neural cellular automata for multimodal glioma segmentation on BraTS (v1: two levels, ~30k parameters; v2: three levels, ~52k).

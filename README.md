@@ -1,17 +1,16 @@
 # GLO-NCA Cascade
 
 **GLO-NCA** (Global Context-Aware Neural Cellular Automata) for brain-tumour segmentation
-on BraTS: a three-level NCA cascade with channel (SE) and spatial gating blocks, an attention-pooled
-global-context block and multi-modal MRI fusion, in about **52,000 parameters**. This repository is the training
-package (configs, resumable training, evaluation, figures, CI) and its GCP tooling.
+on BraTS with multi-modal MRI fusion. This repository is the training package (configs, resumable
+training, evaluation, figures, CI) and its GCP tooling. It holds two model versions:
 
-GLO-NCA combines four sources of context beyond a cell's neighbourhood: channel recalibration (SE,
-pooled over the whole volume), a local 7×7×7 spatial gate in every cell, two coarse cascade levels
-(24³ and 48³, a whole-brain view before the 96³ level) and an attention-pooled global-context block
-(`brats2021_res96_glonca.yaml`, 52,248 parameters; GLO-NCA v2).
-The v1.1.0/v1.2.0 checkpoints and associated numerical results are historical one-/two-level experiments,
-not three-level v2 measurements. Earlier author-confirmed three-level labels were contradicted
-by the released training configs and are withdrawn. See `docs/results/README.md`.
+| Version | Architecture | Parameters | BraTS 2023 validation (lesion-wise Dice) | Weights |
+|---|---|---|---|---|
+| **GLO-NCA v1** (reported model) | two-level cascade 48³ → 96³ with channel (SE) and spatial gating blocks | 30,138 | **0.828** (submission 9783550) | release v1.1.0 |
+| GLO-NCA v2 (extension) | three-level cascade 24³ → 48³ → 96³ with SE, spatial gate and an attention-pooled global-context block (`brats2021_res96_glonca.yaml`) | 52,248 | 0.824 (submission 9785636) | release v2.0.0 |
+
+The context and fusion comparisons below (local-only, T1ce-only) were run on one- and two-level models
+of the v1 family (releases v1.1.0 and v1.2.0), not on v2. See `docs/results/README.md` for the evidence.
 
 ## Contributions of this work
 
@@ -20,7 +19,7 @@ are contributions of this work:
 
 | Area | This work |
 |---|---|
-| Model | The GLO-NCA cell: squeeze-and-excitation channel recalibration and a spatial gate in every NCA cell, an attention-pooled global-context block, and a three-level 24³ → 48³ → 96³ cascade |
+| Model | The GLO-NCA cell: squeeze-and-excitation channel recalibration and a spatial gate in every NCA cell, with a two-level 48³ → 96³ cascade (v1); v2 adds an attention-pooled global-context block and a third, 24³ level |
 | Multi-modal input | Fusion of T1, contrast-enhanced T1, T2 and FLAIR as input channels of the cell state |
 | Training recipe | BraTS 2021 pipeline: foreground crop and resampling, brain-mask normalisation, focal Tversky + BCE loss over every region, ET-centred training crops, EMA weights with matching selection, augmentation |
 | Evaluation | Full-resolution scoring with a shared nested decoder, surface HD95 in named conventions, validation-tuned post-processing, lesion-wise Dice and HD95 in the BraTS 2023 form, and submission to the official BraTS 2023 Synapse evaluation (mean lesion-wise Dice 0.828) |
@@ -29,8 +28,8 @@ are contributions of this work:
 
 ## Research questions
 
-1. **Accuracy at a small size.** How accurately does a three-level NCA cascade with about 52,000
-   parameters segment adult glioma (WT, TC, ET) on multi-parametric MRI, measured with the official
+1. **Accuracy at a small size.** How accurately does a two-level NCA cascade with about 30,000
+   parameters (v1; v2: three levels, about 52,000) segment adult glioma (WT, TC, ET) on multi-parametric MRI, measured with the official
    lesion-wise Dice on the BraTS 2023 validation set on Synapse (219 cases)?
 2. **Information transport.** How far does information travel in the model, and how do accuracy and run
    time depend on the number of NCA steps? `glo-analyze erf`, `perturb` and `steps`.
@@ -43,9 +42,9 @@ seed 42 and a fixed split; the full-model internal result is documented below; t
 models are compared through their published results on the BraTS 2023 adult glioma validation set, not
 retrained. Data: BraTS 2021 adult glioma for training; BraTS 2023 adult glioma validation for the evaluation.
 
-## Current three-level study (v2)
+## GLO-NCA v2: three-level extension
 
-Use these explicit three-level configs for new experiments: 24^3 -> 48^3 -> 96^3,
+The v2 configs are explicitly three-level: 24^3 -> 48^3 -> 96^3,
 kernels 7/7/3, and steps [20, 20, 20]. A completed local full-model run has been checked for artifact consistency: internal test
 mean Dice 0.8604 over 189 cases. See [v2 evidence](docs/results/v2/README.md).
 BraTS 2023 submission 9785636 (author-confirmed v2) has mean lesion-wise Dice
