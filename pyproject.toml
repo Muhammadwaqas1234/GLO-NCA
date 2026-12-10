@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "glo-nca"
 version = "1.1.0"
-description = "GLO-NCA: a two-level neural cellular automata cascade for brain-tumour segmentation on BraTS"
+description = "GLO-NCA: a three-level neural cellular automata cascade for brain-tumour segmentation on BraTS"
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"

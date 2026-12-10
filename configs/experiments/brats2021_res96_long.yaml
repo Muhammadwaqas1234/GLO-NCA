@@ -1,3 +1,4 @@
+# HISTORICAL two-level recipe; current study entry point: brats2021_res96_glonca.yaml.
 # Long 96^3 run with augmentation: baseline learning rate, validation every 5 epochs, early stopping.
 base: brats2021_res96_aug.yaml
 

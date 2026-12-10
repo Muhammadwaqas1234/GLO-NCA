@@ -59,7 +59,7 @@ class GLONCAConfig:
     CACHE: str = "memory"
     # Review fixes; off by default so earlier runs stay reproducible.
     USE_GLOBAL: bool = False
-    LEVELS: int = 2                  # cascade levels: 2 (default), 3 (one more coarse level), 1 (fine level alone)
+    LEVELS: int = 3                  # current study; legacy YAMLs infer levels from their steps
     ALL_REGION_LOSS: bool = False
     VALIDATE_EMA: bool = False
     CROP_ET_PROB: float = 0.0
@@ -179,7 +179,7 @@ def load_config(path: str, overrides: Optional[List[str]] = None) -> GLONCAConfi
         CACHE=str(d.get("cache", "memory")),
         CACHE_DIR=d.get("cache_dir"),
         USE_GLOBAL=bool(m.get("use_global", False)),
-        LEVELS=_levels(m.get("levels", 2)),
+        LEVELS=_levels(m.get("levels", len(m["steps"]))),
         ALL_REGION_LOSS=bool(l.get("all_regions", False)),
         VALIDATE_EMA=bool(t.get("validate_ema", False)),
         CROP_ET_PROB=float(d.get("crop_et_prob", 0.0)),

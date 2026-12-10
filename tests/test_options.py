@@ -31,6 +31,22 @@ def test_config():
     check("defaults reproduce the original recipe",
           base.SPLIT_SEED == base.SEED and not base.AUGMENT and base.REGION_WEIGHTS == [1, 1, 1]
           and not base.uses_final_scoring)
+    # Released configs omitted levels: their step list must still select the historical architecture.
+    import yaml
+    with tempfile.TemporaryDirectory() as out:
+        saved = os.path.join(out, "config.yaml")
+        raw = dict(base.raw)
+        raw["model"] = dict(raw["model"])
+        raw["model"].pop("levels", None)
+        for count in (2, 3):
+            raw["model"]["steps"] = [20] * count
+            with open(saved, "w", encoding="utf-8") as fh:
+                yaml.safe_dump(raw, fh)
+            check(f"missing levels infers {count} stages from saved steps", load_config(saved).LEVELS == count)
+        raw["model"]["levels"] = 1
+        with open(saved, "w", encoding="utf-8") as fh:
+            yaml.safe_dump(raw, fh)
+        check("explicit legacy one-level config overrides step-list length", load_config(saved).LEVELS == 1)
     exp = load_config(os.path.join(_ROOT, "configs", "experiments", "brats2021_res96_long.yaml"))
     check("base: inheritance merges nested sections",
           exp.MODALITIES == base.MODALITIES and exp.INPUT_SIZE[-1] == [96, 96, 96] and exp.EPOCHS == 150
@@ -162,9 +178,9 @@ def test_review_options():
           and fixed.NESTED_REGIONS and fixed.SURFACE_HD95 and abs(fixed.SKIP_PROB - 0.6) < 1e-9
           and fixed.EPOCHS == base.EPOCHS and fixed.INPUT_SIZE == base.INPUT_SIZE
           and fixed.SPLIT_SEED == base.SPLIT_SEED and fixed.SEED == base.SEED)
-    extra = ("NAME", "USE_GLOBAL", "LEVELS", "STEPS", "raw")
-    check("GLO-NCA differs from the shared recipe only in the global block and the third level",
-          glonca.USE_GLOBAL and not fixed.USE_GLOBAL and glonca.LEVELS == 3 and fixed.LEVELS == 2
+    extra = ("NAME", "USE_GLOBAL", "raw")
+    check("GLO-NCA differs from the shared recipe only in the global block",
+          glonca.USE_GLOBAL and not fixed.USE_GLOBAL and glonca.LEVELS == 3 and fixed.LEVELS == 3
           and {k: v for k, v in vars(glonca).items() if k not in extra}
           == {k: v for k, v in vars(fixed).items() if k not in extra})
 
@@ -525,7 +541,7 @@ def test_ablation_configs():
     n = {k: count(cfg) for k, cfg in (("full", full), ("noglobal", noglobal), ("single", single))}
     same = lambda a, b, skip: ({k: v for k, v in vars(a).items() if k not in skip | {"NAME", "raw"}}
                                == {k: v for k, v in vars(b).items() if k not in skip | {"NAME", "raw"}})
-    ok = (same(full, noglobal, {"USE_SE", "USE_SPATIAL", "USE_GLOBAL", "LEVELS", "STEPS"})
+    ok = (same(full, noglobal, {"USE_SE", "USE_SPATIAL", "USE_GLOBAL"})
           and same(full, single, {"MODALITIES"})
           and full.LEVELS == 3 and single.LEVELS == 3
           and noglobal.LEVELS == 3 and not (noglobal.USE_SE or noglobal.USE_SPATIAL or noglobal.USE_GLOBAL)
@@ -929,7 +945,7 @@ def test_three_levels():
     from glo_nca.trainer import build
     cfg = load_config(os.path.join(_ROOT, "configs", "experiments", "brats2021_res96_glonca.yaml"))
     two = load_config(os.path.join(_ROOT, "configs", "experiments", "brats2021_res96_fixed.yaml"),
-                      ["model.use_global=true"])
+                      ["model.use_global=true", "model.levels=2", "model.steps=[20,20]"])
     with tempfile.TemporaryDirectory() as out:
         _, cells, agent, _ = build(cfg, out, out, ([], [], []))
         _, cells2, _, _ = build(two, out, out, ([], [], []))
@@ -941,7 +957,7 @@ def test_three_levels():
     short = _raises(lambda: build(load_config(os.path.join(_ROOT, "configs", "experiments",
                                                            "brats2021_res96_glonca.yaml"), ["model.steps=[20,20]"]),
                                   ".", ".", ([], [], [])))
-    check("three levels: kernels 7/7/3, steps per level, otherwise the two-level recipe",
+    check("three levels: kernels 7/7/3, steps per level, matches explicit legacy control except levels and steps",
           kernels == [7, 7, 3] and agent.exp.get_from_config("train_model") == 2 and n == 52248 and n2 == 32304
           and same and short, f"params {n}")
 

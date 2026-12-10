@@ -62,3 +62,6 @@ release/
 # Kept locally, not published
 MODEL_CARD.md
 docs/thesis/
+
+# Local release-audit downloads
+.release-audit/

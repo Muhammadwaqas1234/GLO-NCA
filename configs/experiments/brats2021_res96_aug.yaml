@@ -1,3 +1,4 @@
+# HISTORICAL two-level recipe; current study entry point: brats2021_res96_glonca.yaml.
 # 96^3 with training augmentation (flips, in-plane rotations, intensity jitter); baseline learning rate.
 base: brats2021_res96.yaml
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-r"""End-to-end check on synthetic data: train GLO-NCA, the ablations and the single-level config, predict, re-score, compare, benchmark."""
+r"""End-to-end check on synthetic data: train GLO-NCA, the three-level study variants, predict, re-score, compare, benchmark."""
 import csv
 import json
 import os
@@ -15,7 +15,9 @@ from glo_nca.cli import analyze, benchmark, compare_runs, evaluate, predict, tra
 
 SMALL = ["--override", "training.epochs=2", "--override", "data.n_patients=8",
          "--override", "evaluation.ensemble_n=1", "--override", "training.workers=0",
-         "--override", "training.val_every=1", "--override", "model.input_size=[[16,16,16],[32,32,32]]",
+         "--override", "training.val_every=1", "--override", "evaluation.val_workers=0",
+         "--override", "model.steps=[2,2,2]",
+         "--override", "model.input_size=[[16,16,16],[32,32,32]]",
          "--override", "data.modalities=[t1n,t1c,t2w,t2f]"]
 R = []
 
@@ -250,7 +252,7 @@ def main() -> int:
         rc = benchmark.main(["--run", fixed, "--device", "cpu", "--repeats", "2", "--warmup", "1",
                              "--output", os.path.join(work, "bench.json")])
         bench = json.load(open(os.path.join(work, "bench.json")))
-        check("benchmark: parameters and latency", rc == 0 and bench["parameters"] == 30138
+        check("benchmark: parameters and latency", rc == 0 and bench["parameters"] == 48999
               and bench["latency_median_s"] > 0, f"{bench['latency_median_s']} s")
     finally:
         shutil.rmtree(work, ignore_errors=True)

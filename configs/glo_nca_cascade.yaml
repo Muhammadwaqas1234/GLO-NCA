@@ -1,3 +1,4 @@
+# HISTORICAL two-level compatibility recipe; new training uses configs/experiments/brats2021_res96_glonca.yaml.
 # GLO-NCA cascade: the Kaggle v7 recipe (commit c24c172) with a 300-epoch budget.
 
 experiment:
@@ -14,9 +15,10 @@ data:
   augmentation: true
 
 model:
+  levels: 2                      # explicit: reproduce historical checkpoints
   channel_n: 24
   hidden: 128
-  use_spatial: true               # spatial global-context block (SE: model.use_se, default true)
+  use_spatial: true               # local spatial gate (SE: model.use_se, default true)
   steps: [20, 20]                 # NCA steps: low-res level, high-res level
   fire_rate: 0.6
   dropout: 0.1

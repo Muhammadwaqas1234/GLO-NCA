@@ -17,7 +17,7 @@ if [[ -d "${GLO_WORKSPACE}/.git" ]]; then
 else
   git clone -q -b "${GLO_BRANCH}" "${REMOTE}" "${GLO_WORKSPACE}"
 fi
-[[ -f "${GLO_WORKSPACE}/glo_nca/trainer.py" && -f "${GLO_WORKSPACE}/configs/glo_nca_cascade.yaml" ]] \
+[[ -f "${GLO_WORKSPACE}/glo_nca/trainer.py" && -f "${GLO_WORKSPACE}/configs/experiments/brats2021_res96_glonca.yaml" ]] \
   || die "checkout at ${GLO_WORKSPACE} is not the GLO-NCA cascade branch."
 pass "checkout ${GLO_WORKSPACE} (${GLO_BRANCH})"
 

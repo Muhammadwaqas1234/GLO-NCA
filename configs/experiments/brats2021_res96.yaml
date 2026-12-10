@@ -1,3 +1,4 @@
+# HISTORICAL two-level recipe; current study entry point: brats2021_res96_glonca.yaml.
 # BraTS 2021 recipe at a 96^3 working resolution (about 3.4x the voxels of 64x64x48).
 base: ../glo_nca_cascade_brats2021.yaml
 

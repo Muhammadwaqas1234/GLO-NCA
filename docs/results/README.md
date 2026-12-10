@@ -1,25 +1,48 @@
-# Three-level results and submission mapping
+# Results: current three-level study versus historical releases
 
-On 7 December 2026, the author confirmed that the previously reported submissions
-used three levels (24^3 -> 48^3 -> 96^3), 20 updates per level, and the current
-full / no-block / T1ce-only configurations. Earlier uploaded configuration and
-architecture descriptions were outdated. This is an author-confirmed correction,
-not an independent reconstruction from original checkpoints. Scores are unchanged.
+## Correction (10 December 2026)
 
-| Configuration | Submission | WT / TC / ET lesion-wise Dice | Mean lesion-wise Dice | Mean lesion-wise HD95 (mm) |
+The earlier author-confirmed assignment of submissions 9783550, 9785335 and
+9785340 to three levels is withdrawn: it conflicts with the released configs,
+checkpoint structure and release documentation. Numerical scores are unchanged.
+No published score below is evidence for the current three-level architecture.
+
+## Current three-level study
+
+| Config under configs/experiments/ | Levels / steps | Parameters | Measured results |
+|---|---|---|---|
+| brats2021_res96_glonca.yaml | 3 / [20,20,20] | 52,248 | Pending matching run artifacts |
+| brats2021_res96_fixed_noglobal.yaml | 3 / [20,20,20] | 45,984 | Pending matching run artifacts |
+| brats2021_res96_fixed_single.yaml | 3 / [20,20,20] | 52,248 | Pending matching run artifacts |
+
+The no-block variant retains coarse processing and spatial batch normalization;
+it is not strictly local. Full and T1ce-only models include the global block.
+The shared fixed recipe also has three levels, with the global block disabled.
+
+## Historical published evidence
+
+| Release / submission | Architecture | Parameters | Mean lesion-wise Dice | Mean lesion-wise HD95 (mm) |
 |---|---|---|---|---|
-| brats2021_res96_glonca.yaml | 9783550 | 0.879 / 0.831 / 0.775 | 0.828 | 22.79 |
-| brats2021_res96_fixed_noglobal.yaml | 9785335 | 0.647 / 0.750 / 0.723 | 0.707 | 71.43 |
-| brats2021_res96_fixed_single.yaml | 9785340 | 0.741 / 0.775 / 0.775 | 0.764 | 33.45 |
+| v1.1.0 / 9783550 | Two levels; SE and spatial gate; no added global block | 30,138 | 0.828 | 22.79 |
+| v1.2.0 local-only / 9785335 | One level; no explicit context blocks | 10,272 | 0.707 | 71.43 |
+| v1.2.0 T1ce-only / 9785340 | Two levels; SE and spatial gate; no added global block | 30,138 | 0.764 | 33.45 |
 
-Full and T1ce-only models retain SE, spatial gating and the attention-pooled global
-block. The no-block model disables all three, but retains the coarse cascade and
-spatial batch normalization: it is not strictly local. This comparison does not
-isolate the global block alone. All rows concern 219 BraTS 2023 validation cases;
-paired statistics in the root README concern 199 patients, not all 219 cases.
+The root README preserves the regional scores and published comparisons. These
+are historical, non-three-level comparisons. The first ablation also changes
+capacity and cascade structure. Paired statistics cover 199 patients; cohort
+summary tables cover 219 cases. Original organizer reports are needed to
+independently verify submission scores and patient mappings.
 
-The existing brats2023_validation_per_case.csv is preserved without changing values.
-For independent verification, attach original resolved configs, checkpoint hashes,
-code revisions, split records, evaluation specifications and organizer reports for
-each submission. The mapping does not establish the architecture of release v1.1.0;
-inspect that checkpoint separately before using it to reproduce these submissions.
+## Artifact inspection
+
+Release v1.2.0 ZIP hashes were checked against its SHA256SUMS. Its local-only
+config explicitly sets levels: 1. Its T1ce-only config has two step entries and
+no levels key; historical compatibility resolves it to two levels. Restricted PyTorch weights-only loading verified the saved model lists and tensor
+counts: 1 / 10,272 (no-block), 2 / 30,138 (T1ce-only), and 2 / 30,138 (v1.1.0).
+All three checkpoints lack the added attention-pooled global-context block. The full model does not acquire a third
+level or global block by changing an external YAML file.
+
+Keep released configs and weights unchanged. Add original resolved configs,
+checkpoint hashes, split records, code revisions, evaluation specs and per-case
+reports before populating current three-level results. Old tags and Kaggle scripts
+are historical references, not active v2 recipes. See ../ARCHITECTURE_HISTORY.md.

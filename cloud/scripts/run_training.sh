@@ -3,7 +3,7 @@
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 load_config
 
-EXTRA_ARGS=""; AUTO_STOP=0; KEEP_ALIVE=0; CONFIG="configs/glo_nca_cascade.yaml"
+EXTRA_ARGS=""; AUTO_STOP=0; KEEP_ALIVE=0; CONFIG="configs/experiments/brats2021_res96_glonca.yaml"
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --stop-after-epoch) [[ "${2:-}" =~ ^[1-9][0-9]*$ ]] || die "--stop-after-epoch needs a positive number"

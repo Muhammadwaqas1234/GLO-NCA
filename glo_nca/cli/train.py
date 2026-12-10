@@ -27,8 +27,8 @@ class _Tee:
 
 def main(argv=None) -> int:
     r"""Parse arguments and start, resume or pause a training run."""
-    ap = argparse.ArgumentParser(description="GLO-NCA cascade training (Kaggle v7 recipe).")
-    ap.add_argument("--config", default=None, help="YAML config, e.g. configs/glo_nca_cascade.yaml")
+    ap = argparse.ArgumentParser(description="GLO-NCA three-level study training; historical configs remain supported.")
+    ap.add_argument("--config", default=None, help="YAML config, e.g. configs/experiments/brats2021_res96_glonca.yaml")
     ap.add_argument("--resume", metavar="RUN_DIR", default=None,
                     help="continue a run from its last.pth and saved config")
     ap.add_argument("--data-root", default=None,

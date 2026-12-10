@@ -123,7 +123,7 @@ def decompose(args) -> int:
 
 
 def steps(args) -> int:
-    r"""Accuracy and per-case latency for several NCA step counts (same number on both levels)."""
+    r"""Accuracy and per-case latency for several NCA step counts (same number on every configured level)."""
     import torch
 
     from glo_nca.config import REGIONS
@@ -139,7 +139,7 @@ def steps(args) -> int:
     keys = list(ds.images_list)[:args.limit]
     results = {}
     for s in [int(x) for x in args.steps.split(",")]:
-        agent.exp.config["inference_steps"] = [s, s]
+        agent.exp.config["inference_steps"] = [s] * cfg.LEVELS
         dice, times = {r: [] for r in REGIONS}, []
         with torch.no_grad():
             for key in keys:
@@ -158,10 +158,10 @@ def steps(args) -> int:
         results[s] = {**{r: float(np.mean(dice[r])) for r in REGIONS},
                       "mean_dice": float(np.mean([np.mean(dice[r]) for r in REGIONS])),
                       "latency_median_s": float(np.median(times))}
-        print(f"steps {s:3d}+{s:<3d} | mean Dice {results[s]['mean_dice']:.4f} "
+        print(f"steps {'+'.join([str(s)] * cfg.LEVELS)} | mean Dice {results[s]['mean_dice']:.4f} "
               f"(WT {results[s]['WT']:.3f} TC {results[s]['TC']:.3f} ET {results[s]['ET']:.3f}) | "
               f"{results[s]['latency_median_s']:.2f} s/case", flush=True)
-    agent.exp.config["inference_steps"] = cfg.STEPS
+    agent.exp.config["inference_steps"] = cfg.STEPS[-cfg.LEVELS:]
     _save(args.output, {"run": run, "split": args.split, "cases": len(keys), "trained_steps": cfg.STEPS,
                         "ensemble_n": args.ensemble_n, "tta": not args.no_tta, "results": results}, None)
     return 0
@@ -204,7 +204,7 @@ def erf(args) -> int:
     step_list = [int(x) for x in args.steps.split(",")]
 
     def forward(img, s, k):
-        agent.exp.config["inference_steps"] = [s, s]
+        agent.exp.config["inference_steps"] = [s] * cfg.LEVELS
         torch.manual_seed(k)
         x = torch.from_numpy(img[None].astype(np.float32)).to(dev).requires_grad_(True)
         out, _ = agent.get_outputs((["_erf_0"], agent.make_seed(x), torch.zeros((1, *ds.size, 3), device=dev)),
@@ -239,14 +239,14 @@ def erf(args) -> int:
                       for q in (0.5, 0.9, 0.95)}
             per_case[case][s] = {**radius, "share_beyond": float(g[dist > args.far_mm].sum() / total)}
         print(f"{case}: " + "; ".join(f"{s} steps r90 {per_case[case][s]['r90_mm']} mm" for s in step_list), flush=True)
-    agent.exp.config["inference_steps"] = cfg.STEPS
+    agent.exp.config["inference_steps"] = cfg.STEPS[-cfg.LEVELS:]
     summary = {}
     for s in step_list:
         vals = [per_case[c][s] for c in per_case if per_case[c][s].get("r90_mm") is not None]
         summary[s] = {k: {"mean": float(np.mean([v[k] for v in vals])), "sd": float(np.std([v[k] for v in vals])),
                           "cases": len(vals)} for k in ("r50_mm", "r90_mm", "r95_mm", "share_beyond")} if vals else {}
         if vals:
-            print(f"steps {s:3d}+{s:<3d} | over {len(vals)} cases: r50 {summary[s]['r50_mm']['mean']:.1f} mm, "
+            print(f"steps {'+'.join([str(s)] * cfg.LEVELS)} | over {len(vals)} cases: r50 {summary[s]['r50_mm']['mean']:.1f} mm, "
                   f"r90 {summary[s]['r90_mm']['mean']:.1f} +- {summary[s]['r90_mm']['sd']:.1f} mm, beyond "
                   f"{args.far_mm:.0f} mm {summary[s]['share_beyond']['mean']:.1%}", flush=True)
     _save(args.output, {"run": run, "region": args.region, "passes": args.passes, "far_mm": args.far_mm,

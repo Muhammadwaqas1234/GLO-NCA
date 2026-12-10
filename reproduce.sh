@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
-# Reproduce the reported BraTS 2021 internal test table (historical model) from its weights.
+# HISTORICAL ONLY: reproduce the two-level v1 internal test, not three-level v2 results.
 # Usage: ./reproduce.sh /path/to/BraTS2021 [run-folder]
 # Missing files are downloaded from the public release (override with GLO_RELEASE_URL); every file is
 # checked against the release's SHA256SUMS before use.
 set -euo pipefail
+echo "Historical v1 reproduction: two levels, 30,138 parameters. This does not reproduce v2."
 
 DATA=${1:?usage: ./reproduce.sh /path/to/BraTS2021 [run-folder]}
 RUN=${2:-release/glo-nca-brats2021-res96}
